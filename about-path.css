@@ -20,7 +20,8 @@
 .experience-timeline .timeline-icon-nyu img,
 .experience-timeline .timeline-icon-elucigate img { object-fit:contain; }
 .experience-timeline .timeline-icon-stanford img { transform:scale(1.35); }
-.experience-timeline .timeline-icon-northwestern { background:#fff; }
+.experience-timeline .timeline-icon-northwestern { background:transparent; }
+.experience-timeline .timeline-icon-northwestern img { border-radius:50%; }
 .experience-timeline .timeline-icon-zjnu,
 .experience-timeline .timeline-icon-tsinghua { position:relative; }
 .experience-timeline .timeline-icon-zjnu img { position:absolute; left:0; top:.65px; width:130.77px; height:32.69px; max-width:none; margin:0; }
