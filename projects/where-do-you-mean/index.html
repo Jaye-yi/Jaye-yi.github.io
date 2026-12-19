@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Yina Jian">
+  <meta name="description" content="Where Do You Mean? A CS238 project on belief-mediated communication for functionally different robot teams under partial observability.">
+  <title>Where Do You Mean? — Yina Jian</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="reference-project.css">
+  <link rel="stylesheet" href="cs238.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="https://jaye-yi.github.io/">yina j.</a>
+    <nav aria-label="Project navigation">
+      <a href="#question">Question</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#video">Video</a>
+      <a href="#scope">Scope</a>
+      <a href="assets/cs238-final-report.pdf">Report</a>
+    </nav>
+  </header>
+
+  <main class="case-main trbc-case" id="main-content">
+    <div class="breadcrumb"><a href="https://jaye-yi.github.io/">Home</a> / Robot learning research / Where Do You Mean?</div>
+
+    <header class="case-header">
+      <p class="eyebrow">Stanford AA228/CS238 · Decision making under uncertainty · 2026</p>
+      <h1>Where Do You Mean?</h1>
+      <p class="case-subtitle">Belief-Mediated Communication for Functional Robot Cooperation</p>
+      <p class="case-intro">An observer can see the target but cannot pick it. A picker can grasp locally but cannot deliver. A carrier can reach the goal but does not know whether the handoff succeeded. I built a three-role PyBullet system to test whether addressed language and physical outcomes can construct, revise, and exploit the private beliefs needed for cooperation.</p>
+      <p class="trbc-authors"><strong>Yina Jian</strong></p>
+
+      <dl class="case-facts">
+        <div><dt>My role</dt><dd>Single author · Problem formulation, simulator, policy, experiments, debugging, analysis &amp; report</dd></div>
+        <div><dt>Status</dt><dd>Completed CS238 course version · ongoing research extension</dd></div>
+        <div><dt>Current evidence</dt><dd>20 paired seeds · 80 revision trials · 300 hard-budget trials · 100 anti-shortcut trials · 89/89 tests</dd></div>
+        <div><dt>Core question</dt><dd>When should partial evidence change a particular teammate’s next physical decision?</dd></div>
+      </dl>
+
+      <div class="resource-links">
+        <a href="assets/cs238-final-report.pdf">Read the course report · PDF</a>
+        <a href="https://arxiv.org/abs/2611.37673">Research preprint · arXiv</a>
+        <a href="#method">Method</a>
+        <a href="#results">Experimental results</a>
+        <a href="#video">Watch the 3-minute demo</a>
+        <a href="#scope">Scope &amp; next stage</a>
+        <span class="resource-status">Code release after cleanup</span>
+      </div>
+    </header>
+
+    <figure class="trbc-figure trbc-hero trbc-program-hero">
+      <img src="assets/capability-compositions.png" width="2000" height="1357" alt="Three functional robot capability compositions and the shared TRBC belief-mediated decision loop" data-zoom tabindex="0" role="button">
+      <figcaption><strong>Research-program overview.</strong> One belief-mediated coordination system supports three capability compositions without prescribing a fixed skill sequence. The completed CS238 evaluation freezes and measures <em>Pick–Load–Deliver</em>, shown in the left column; <em>Clear–Retrieve</em> and <em>Toss–Relay</em> are ongoing research extensions.</figcaption>
+    </figure>
+
+    <div class="case-body">
+      <aside class="case-toc">
+        <p>On this page</p>
+        <a href="#question">Research question</a>
+        <a href="#system">System &amp; information boundary</a>
+        <a href="#method">TRBC decision loop</a>
+        <a href="#protocol">Experimental protocol</a>
+        <a href="#results">Main results</a>
+        <a href="#revision">Belief revision</a>
+        <a href="#exploit">Budgets &amp; shortcuts</a>
+        <a href="#video">Video</a>
+        <a href="#audit">What the result establishes</a>
+        <a href="#scope">Scope &amp; next stage</a>
+        <a href="#contribution">My contribution</a>
+        <a href="#materials">Materials</a>
+      </aside>
+
+      <div>
+        <section class="case-section" id="question">
+          <p class="eyebrow">01 · The research question</p>
+          <h2>Cooperation begins where each robot’s view stops</h2>
+          <p>A global map would make this a centralized navigation problem. A fixed locate–pick–load–deliver script would hide the decision problem. Instead, every robot receives only role-specific visual and execution evidence and must repeatedly decide whether to observe, act, tell a teammate, ask for clarification, or remain silent.</p>
+          <p>The challenge is not merely to produce a correct spatial description. Language matters only when the recipient can ground it into its own uncertain belief and use it to choose a different physical action.</p>
+          <p class="trbc-question">Can functionally different agents use incomplete visual evidence, ordinary relational dialogue, and execution feedback to organize cooperation in an unseen environment?</p>
+          <div class="trbc-contracts">
+            <article><p class="eyebrow">Construct</p><h3>Build private spatial belief</h3><p>Combine local RGB and addressed relational language without copying a global map.</p></article>
+            <article><p class="eyebrow">Revise</p><h3>Treat outcomes as evidence</h3><p>A slip, missed grasp, or empty basket changes the next prior rather than becoming a repeated failure.</p></article>
+            <article><p class="eyebrow">Exploit</p><h3>Communicate for a recipient</h3><p>Share evidence when it is expected to change a particular teammate’s next decision.</p></article>
+          </div>
+        </section>
+
+        <section class="case-section" id="system">
+          <p class="eyebrow">02 · System &amp; information boundary</p>
+          <h2>Three private views, three non-overlapping capabilities</h2>
+          <p>The observer has overhead RGB but no manipulation skill. The picker has egocentric RGB, joint state, and grasp feedback but cannot deliver. The carrier has front and basket views plus motion feedback and is the only role that receives credit for reaching the goal with the correct object.</p>
+
+          <div class="trbc-system-card" aria-label="Complementary spatial beliefs and synchronized robot views">
+            <img class="trbc-system-card-overview" src="assets/system-overview.png" width="1962" height="801" alt="Conceptual overview of an overhead observer, mobile picker, and basket carrier cooperating in an island environment" data-zoom tabindex="0" role="button">
+            <div class="role-view-grid role-view-grid-compact">
+              <figure><img src="assets/picker-view.png" alt="Picker egocentric RGB view" data-zoom tabindex="0" role="button"><figcaption><strong>Picker</strong><span>Forward RGB</span></figcaption></figure>
+              <figure><img src="assets/carrier-view.png" alt="Carrier local basket RGB view" data-zoom tabindex="0" role="button"><figcaption><strong>Carrier</strong><span>Basket inspection RGB</span></figcaption></figure>
+              <figure><img src="assets/observer-view.png" alt="Observer overhead RGB view" data-zoom tabindex="0" role="button"><figcaption><strong>Observer</strong><span>Overhead RGB</span></figcaption></figure>
+            </div>
+            <p class="trbc-system-card-caption"><strong>Complementary spatial beliefs.</strong> The top overview is an AI-assisted conceptual illustration; the three views below are recorded PyBullet RGB frames. No role receives the complete task state.</p>
+          </div>
+
+          <div class="boundary-strip" aria-label="Information boundary">
+            <span>Natural language only</span>
+            <span>No shared map</span>
+            <span>No coordinates</span>
+            <span>No object IDs</span>
+            <span>No structured inter-agent tokens</span>
+          </div>
+          <p class="trbc-note">Simulator poses, scene seeds, object identity, ground-truth load state, and evaluator diagnostics remain private to the evaluator. Structured beliefs are internal memory, never dialogue payloads.</p>
+        </section>
+
+        <section class="case-section" id="method">
+          <p class="eyebrow">03 · Task-Relevant Belief Communication</p>
+          <h2>Choose among acting, telling, asking, and silence</h2>
+          <p>Each role maintains private spatial, behavioral, and action-consequence beliefs, plus a first-order estimate of what a recipient may know. A candidate message is valuable when it is expected to change that recipient’s next team decision—not simply because the sender is uncertain.</p>
+
+          <ol class="trbc-method-steps">
+            <li><span>01</span><div><h3>Observe and construct</h3><p>Update private belief once from the local observation. Ground unseen messages as uncertain relational evidence rather than facts.</p><p class="method-question">What do I believe, and what evidence supports it?</p></div></li>
+            <li><span>02</span><div><h3>Generate candidates</h3><p>Propose role-valid physical skills, addressed messages, clarification questions, and silence. A verifier rejects unsafe actions and information-rule violations.</p><p class="method-question">Which choices are physically valid and information-safe?</p></div></li>
+            <li><span>03</span><div><h3>Value for the team</h3><p>Rank verified candidates by expected team value minus motion, time, failure, and communication cost.</p><p class="method-question">Would this evidence change this recipient’s next action?</p></div></li>
+            <li><span>04</span><div><h3>Execute and revise</h3><p>Contacts, lift, load, collision, and delivery feedback form the next prior. Evidence IDs prevent duplicate updates.</p><p class="method-question">Which assumption must change after the observed outcome?</p></div></li>
+          </ol>
+
+          <div class="trbc-diagram-intro">
+            <p class="eyebrow">Cross-view dialogue and private belief revision</p>
+            <p>The same relational statement is grounded differently by each recipient because its view, capability, and pending decision differ. Physical outcomes then become new evidence rather than merely execution logs.</p>
+          </div>
+          <figure class="trbc-figure trbc-dialogue-figure"><img src="assets/dialogue-belief-revision.png" alt="Cross-view dialogue, recipient-specific grounding, and physical-outcome belief revision" data-zoom tabindex="0" role="button"><figcaption>Ordinary dialogue narrows a recipient’s spatial hypothesis; a reported slip revises the carrier’s load belief and changes its next action from delivery to holding for reload.</figcaption></figure>
+        </section>
+
+        <section class="case-section" id="protocol">
+          <p class="eyebrow">04 · Controlled experimental protocol</p>
+          <h2>Freeze one physical task and isolate the belief decisions</h2>
+          <p>The CS238 version evaluates Pick–Load–Deliver over seeds 11–30. Layouts cycle through unique landmarks, repeated landmarks, occlusion, and held-out compositions. Every condition uses the same physical skills, target particle scale, simulator, and paired seeds.</p>
+          <dl class="trbc-protocol-facts">
+            <div><dt>20</dt><dd><strong>Paired held-out seeds</strong><span>Identical layouts across all policy controls.</span></dd></div>
+            <div><dt>6</dt><dd><strong>Policy conditions</strong><span>No communication, dialogue history, always broadcast, recipient ablation, Full TRBC, and a privileged solvability oracle.</span></dd></div>
+            <div><dt>40 + 40</dt><dd><strong>Paired failure episodes</strong><span>Empty-basket and missed-grasp interventions, each with and without belief revision.</span></dd></div>
+            <div><dt>300</dt><dd><strong>Hard-budget episodes</strong><span>Budgets 2, 3, 4, 6, and unlimited across three communication policies.</span></dd></div>
+            <div><dt>100</dt><dd><strong>Anti-shortcut episodes</strong><span>Safe permutations, wrong-message replay, and private-belief erasure.</span></dd></div>
+            <div><dt>20,000</dt><dd><strong>Bootstrap resamples</strong><span>Paired uncertainty intervals for success, messages, and team return.</span></dd></div>
+          </dl>
+          <p class="trbc-note">All non-oracle conditions currently use deterministic policies and a scripted semantic detector over role-visible evidence. This is a controlled sequential-decision study, not yet an external free-form LLM evaluation.</p>
+        </section>
+
+        <section class="case-section" id="results">
+          <p class="eyebrow">05 · Main results</p>
+          <h2>Communication enables the task; ambiguity remains the main challenge</h2>
+          <div class="result-highlight-grid">
+            <article><strong>17/20</strong><span>Full TRBC success</span><small>versus 0/20 without communication</small></article>
+            <article><strong>4.55</strong><span>messages per episode</span><small>0.95 fewer than no-recipient TRBC</small></article>
+            <article><strong>11/20</strong><span>success at budget 3</span><small>versus 0/20 for both sharing controls</small></article>
+            <article><strong>89/89</strong><span>repository tests pass</span><small>plus a 20/20 physical-oracle audit</small></article>
+          </div>
+
+          <figure class="trbc-figure results-figure"><img src="assets/main-results.png" alt="Task success and delivered messages for six policy controls" data-zoom tabindex="0" role="button"><figcaption>Main paired results over 20 seeds. Full TRBC reaches 17/20 with fewer delivered messages than indiscriminate sharing controls; the privileged oracle verifies all 20 scenes are physically solvable.</figcaption></figure>
+
+          <div class="trbc-table-wrap">
+            <table class="trbc-data-table">
+              <caption>Paired Pick–Load–Deliver results · 20 seeds</caption>
+              <thead><tr><th scope="col">Control</th><th scope="col">Success</th><th scope="col">Messages</th><th scope="col">Team return</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">No communication</th><td>0/20</td><td>0.00</td><td>−10.03</td></tr>
+                <tr><th scope="row">Dialogue-history heuristic</th><td>15/20</td><td>4.50</td><td>72.04</td></tr>
+                <tr><th scope="row">Always broadcast</th><td>15/20</td><td>5.45</td><td>71.09</td></tr>
+                <tr><th scope="row">TRBC without recipient conditioning</th><td>17/20</td><td>5.50</td><td>82.67</td></tr>
+                <tr class="reference-row"><th scope="row">Full TRBC</th><td>17/20</td><td>4.55</td><td>83.62</td></tr>
+                <tr><th scope="row">Privileged physical oracle</th><td>20/20</td><td>7.40</td><td>101.22*</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="trbc-note">* Oracle return is not directly comparable because its action instrumentation differs. Full TRBC improves paired success over no communication by 0.85 (95% bootstrap interval [0.70, 1.00]) and uses 0.95 fewer messages than no-recipient TRBC ([−1.00, −0.85]).</p>
+
+          <h3>Construct: what changes under ambiguity?</h3>
+          <p>Full TRBC grounds 5/5 unique, 5/5 occluded, and 5/5 held-out-composition scenes. It requests clarification in all five ambiguous scenes, but resolves only 2/5; the history-only control resolves 0/5. The result supports active belief construction while exposing the dominant remaining failure mode.</p>
+          <figure class="trbc-figure results-figure"><img src="assets/construct-belief.png" alt="Correct first grounding across four scene suites" data-zoom tabindex="0" role="button"><figcaption>Correct first grounding by scene suite. The ambiguous condition prevents a ceiling result and separates explicit clarification from dialogue history.</figcaption></figure>
+        </section>
+
+        <section class="case-section" id="revision">
+          <p class="eyebrow">06 · Outcome-driven belief revision</p>
+          <h2>A failure report changes what the carrier does next</h2>
+          <p>Empty-basket or missed-grasp evidence is injected in all 20 seeds. Before receiving failure evidence, the carrier favors <code>deliver</code>. After the picker reports that loading failed, its next action changes to <code>hold</code> or retry.</p>
+          <div class="revision-sequence" aria-label="Belief revision sequence">
+            <span>likely loaded</span><b>→</b><span>“It slipped before loading.”</span><b>→</b><span>load belief = 0.08</span><b>→</b><span>hold for reload</span>
+          </div>
+          <figure class="trbc-figure trbc-narrow-figure"><img src="assets/belief-revision.png" alt="Belief revision recovery and action-change rates" data-zoom tabindex="0" role="button"><figcaption>In the separate evidence-only H2 follow-up, revision changes the next action in 20/20 episodes for both interventions and recovers 16/20 empty-basket and 16/20 missed-grasp trials. Both no-revision controls recover 0/20.</figcaption></figure>
+        </section>
+
+        <section class="case-section" id="exploit">
+          <p class="eyebrow">07 · Exploit limited communication</p>
+          <h2>Recipient relevance shifts the hard-budget frontier</h2>
+          <p>At a hard budget of three delivered messages, Full TRBC succeeds in 11/20 episodes while always broadcast and TRBC without recipient conditioning both succeed in 0/20. The no-recipient control needs budget four to reach the same 11/20, and at budget six it matches 17/20 while using 4.90 messages versus 4.00 for Full TRBC.</p>
+          <figure class="trbc-figure results-figure"><img src="assets/communication-budget.png" alt="Success versus delivered messages under hard budgets" data-zoom tabindex="0" role="button"><figcaption>This is a constrained-policy experiment: rejected messages cannot be recovered through a hidden channel. Full TRBC reaches the same success frontier about one message earlier.</figcaption></figure>
+          <p>Anti-shortcut controls preserve 18/20 success under landmark-color and candidate-order permutations, but cross-seed message replay falls to 1/20 and erasing the grounded private belief falls to 0/20. Success therefore depends on scene-matched relational evidence retained in private belief—not a fixed color map, proposal ordering, or dialogue history alone.</p>
+        </section>
+
+        <section class="case-section" id="video">
+          <p class="eyebrow">08 · Auditable demonstration</p>
+          <h2>From private RGB to outcome-driven revision</h2>
+          <p>The three-minute video uses two recorded traces from separate experimental campaigns: seed 14 from the original main matrix and seed 11 from the evidence-only H2 follow-up. It shows four role-visible RGB streams, addressed dialogue, private belief snapshots, verified candidates, and physical feedback. The role descriptions in these controlled runs are generated from simulator geometry.</p>
+          <video class="trbc-demo-video" controls preload="metadata" poster="assets/cs238-video-poster.png">
+            <source src="assets/cs238-trbc-showcase-20261207.mp4" type="video/mp4">
+            Your browser does not support embedded MP4 video.
+          </video>
+        </section>
+
+        <section class="case-section" id="audit">
+          <p class="eyebrow">09 · Controls &amp; interpretation</p>
+          <h2>Separate cooperative reasoning from controller solvability</h2>
+          <p>An earlier ceiling affected the privileged oracle as well as non-privileged controls. Exact replay exposed low-level lift, chassis-clearance, and gripper-preload errors. Correcting them moved the oracle to 20/20 without changing the frozen belief or communication rules. Full TRBC’s remaining three nominal failures all follow incorrect first grounding in ambiguous scenes.</p>
+          <div class="audit-grid">
+            <article class="establishes"><p class="eyebrow">The current experiment establishes</p><ul><li>Physical capability dependence across three roles.</li><li>A causal need for observer information.</li><li>Belief-driven action changes under two failures.</li><li>A hard-budget recipient-conditioning advantage.</li><li>Resistance to four shortcut interventions.</li></ul></article>
+            <article class="does-not"><p class="eyebrow">It does not yet establish</p><ul><li>Learned VLM visual grounding.</li><li>Three LLMs learning fully decentralized negotiation.</li><li>Perfect ambiguous-reference resolution.</li><li>Generalization across all proposed functional task families.</li></ul></article>
+          </div>
+        </section>
+
+        <section class="case-section" id="scope">
+          <p class="eyebrow">10 · Scope &amp; next stage</p>
+          <h2>Use the course result as a validated substrate, not a finished RSS claim</h2>
+          <p>The completed CS238 study answers a bounded question: can private beliefs, addressed language, and physical feedback causally change cooperative behavior in a reproducible sequential task? The results support that claim.</p>
+          <p>The next research stage keeps the same information firewall, role interfaces, physical verifier, and trajectory schema while replacing scripted semantic components with structured LLM/VLM providers. It will expand anti-shortcut controls, seed sets, and additional capability compositions such as Clear–Retrieve and Toss–Relay.</p>
+          <p class="trbc-callout">Course version: completed deterministic evidence. Research extension: ongoing LLM and multi-task evaluation.</p>
+        </section>
+
+        <section class="case-section outcome-section" id="contribution">
+          <p class="eyebrow">11 · My contribution</p>
+          <h2>From a decision problem to a physically audited experiment</h2>
+          <p>This is an individual four-unit project. I formulated the research question, designed the private-information boundary, adapted and extended the PyBullet environment, implemented the belief and controller stack, debugged physical failures, ran the paired evaluation, analyzed the data, and wrote the report.</p>
+          <div class="contribution-grid">
+            <article><h3>Formulate</h3><p>Defined heterogeneous cooperation as a partial-observation belief and communication problem rather than a fixed skill chain.</p></article>
+            <article><h3>Build</h3><p>Implemented role-specific sensors and skills, natural-language firewall, private memories, physical verification, and deterministic controls.</p></article>
+            <article><h3>Intervene</h3><p>Designed paired controls and an injected failure that isolates whether belief revision changes the carrier’s next action.</p></article>
+            <article><h3>Audit</h3><p>Replayed oracle failures, corrected low-level physics, reported ceiling effects, and separated completed evidence from future claims.</p></article>
+          </div>
+        </section>
+
+        <section class="case-section" id="materials">
+          <h2>Course report &amp; materials</h2>
+          <div class="resource-links">
+            <a href="assets/cs238-final-report.pdf">Final report · PDF</a>
+            <a href="https://arxiv.org/abs/2611.37673">Research preprint · arXiv</a>
+            <a href="assets/statistical-summary.json">Bootstrap summary · JSON</a>
+            <a href="assets/main-results.png">Main results · PNG</a>
+            <a href="assets/belief-revision.png">Revision result · PNG</a>
+            <a href="assets/communication-budget.png">Budget frontier · PNG</a>
+            <a href="assets/cs238-trbc-showcase-20261207.mp4">Three-minute demo · MP4</a>
+          </div>
+          <p class="trbc-note">The course report documents the completed CS238 evaluation; the arXiv preprint presents the broader research program. Code release will follow artifact cleanup.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer><p>© Yina Jian · December 2026 · CS238 project<span class="footer-note">Belief, communication, and physical cooperation.</span></p></footer>
+
+  <dialog class="image-viewer" aria-label="Enlarged project image">
+    <button class="viewer-close" type="button" aria-label="Close image">Close ×</button>
+    <img alt="Enlarged project image">
+    <p></p>
+  </dialog>
+</body>
+</html>

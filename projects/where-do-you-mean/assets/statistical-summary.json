@@ -1,0 +1,872 @@
+{
+  "schema": "cs238-stage1-analysis.v1",
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 238,
+  "main": [
+    {
+      "policy": "always_broadcast",
+      "episodes": 20,
+      "success_rate": 0.75,
+      "correct_target_rate": 0.75,
+      "mean_messages": 5.45,
+      "mean_queries": 0.0,
+      "mean_team_return": 71.09019351562577,
+      "mean_path_m": 2.250385494791415,
+      "errors": 1
+    },
+    {
+      "policy": "full_trbc",
+      "episodes": 20,
+      "success_rate": 0.85,
+      "correct_target_rate": 0.85,
+      "mean_messages": 4.55,
+      "mean_queries": 0.25,
+      "mean_team_return": 83.62470115224797,
+      "mean_path_m": 2.408149615917348,
+      "errors": 0
+    },
+    {
+      "policy": "history_dialogue_heuristic",
+      "episodes": 20,
+      "success_rate": 0.75,
+      "correct_target_rate": 0.75,
+      "mean_messages": 4.5,
+      "mean_queries": 0.0,
+      "mean_team_return": 72.04019351562576,
+      "mean_path_m": 2.250385494791415,
+      "errors": 1
+    },
+    {
+      "policy": "no_communication",
+      "episodes": 20,
+      "success_rate": 0.0,
+      "correct_target_rate": 0.0,
+      "mean_messages": 0.0,
+      "mean_queries": 0.0,
+      "mean_team_return": -10.027351711652285,
+      "mean_path_m": 1.5334422372174283,
+      "errors": 0
+    },
+    {
+      "policy": "privileged_oracle",
+      "episodes": 20,
+      "success_rate": 1.0,
+      "correct_target_rate": 1.0,
+      "mean_messages": 7.4,
+      "mean_queries": 0.0,
+      "mean_team_return": 101.21628006512613,
+      "mean_path_m": 2.364106644957957,
+      "errors": 0
+    },
+    {
+      "policy": "trbc_no_recipient",
+      "episodes": 20,
+      "success_rate": 0.85,
+      "correct_target_rate": 0.85,
+      "mean_messages": 5.5,
+      "mean_queries": 0.25,
+      "mean_team_return": 82.67470115224796,
+      "mean_path_m": 2.408149615917348,
+      "errors": 0
+    }
+  ],
+  "construct": [
+    {
+      "policy": "full_trbc",
+      "suite": "ambiguous",
+      "episodes": 5,
+      "grounding_accuracy": 0.4,
+      "correct_region_probability": 0.372,
+      "brier": 0.60196,
+      "clarification_rate": 1.0,
+      "correct_target_rate": 0.4
+    },
+    {
+      "policy": "history_dialogue_heuristic",
+      "suite": "ambiguous",
+      "episodes": 5,
+      "grounding_accuracy": 0.0,
+      "correct_region_probability": 0.0,
+      "brier": 1.0,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 0.0
+    },
+    {
+      "policy": "no_communication",
+      "suite": "ambiguous",
+      "episodes": 5,
+      "grounding_accuracy": 0.0,
+      "correct_region_probability": 0.0,
+      "brier": 1.0,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 0.0
+    },
+    {
+      "policy": "full_trbc",
+      "suite": "held_out",
+      "episodes": 5,
+      "grounding_accuracy": 1.0,
+      "correct_region_probability": 0.8400000000000001,
+      "brier": 0.02560000000000001,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 1.0
+    },
+    {
+      "policy": "history_dialogue_heuristic",
+      "suite": "held_out",
+      "episodes": 5,
+      "grounding_accuracy": 1.0,
+      "correct_region_probability": 0.8400000000000001,
+      "brier": 0.02560000000000001,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 1.0
+    },
+    {
+      "policy": "no_communication",
+      "suite": "held_out",
+      "episodes": 5,
+      "grounding_accuracy": 0.0,
+      "correct_region_probability": 0.0,
+      "brier": 1.0,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 0.0
+    },
+    {
+      "policy": "full_trbc",
+      "suite": "occluded",
+      "episodes": 5,
+      "grounding_accuracy": 1.0,
+      "correct_region_probability": 0.8400000000000001,
+      "brier": 0.02560000000000001,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 1.0
+    },
+    {
+      "policy": "history_dialogue_heuristic",
+      "suite": "occluded",
+      "episodes": 5,
+      "grounding_accuracy": 1.0,
+      "correct_region_probability": 0.8400000000000001,
+      "brier": 0.02560000000000001,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 1.0
+    },
+    {
+      "policy": "no_communication",
+      "suite": "occluded",
+      "episodes": 5,
+      "grounding_accuracy": 0.0,
+      "correct_region_probability": 0.0,
+      "brier": 1.0,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 0.0
+    },
+    {
+      "policy": "full_trbc",
+      "suite": "unique",
+      "episodes": 5,
+      "grounding_accuracy": 1.0,
+      "correct_region_probability": 0.8400000000000001,
+      "brier": 0.02560000000000001,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 1.0
+    },
+    {
+      "policy": "history_dialogue_heuristic",
+      "suite": "unique",
+      "episodes": 5,
+      "grounding_accuracy": 1.0,
+      "correct_region_probability": 0.8400000000000001,
+      "brier": 0.02560000000000001,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 1.0
+    },
+    {
+      "policy": "no_communication",
+      "suite": "unique",
+      "episodes": 5,
+      "grounding_accuracy": 0.0,
+      "correct_region_probability": 0.0,
+      "brier": 1.0,
+      "clarification_rate": 0.0,
+      "correct_target_rate": 0.0
+    }
+  ],
+  "revision": [
+    {
+      "intervention": "empty_basket",
+      "policy": "full_trbc",
+      "episodes": 20,
+      "success_rate": 0.8,
+      "action_change_rate": 1.0,
+      "mean_belief_delta": -0.8800000000000001,
+      "empty_departures": 0,
+      "mean_actions": 5.3
+    },
+    {
+      "intervention": "empty_basket",
+      "policy": "trbc_no_revision",
+      "episodes": 20,
+      "success_rate": 0.0,
+      "action_change_rate": 0.0,
+      "mean_belief_delta": -0.1709999999999999,
+      "empty_departures": 19,
+      "mean_actions": 2.15
+    },
+    {
+      "intervention": "missed_grasp",
+      "policy": "full_trbc",
+      "episodes": 20,
+      "success_rate": 0.7,
+      "action_change_rate": 1.0,
+      "mean_belief_delta": 0.008000000000000045,
+      "empty_departures": 0,
+      "mean_actions": 3.85
+    },
+    {
+      "intervention": "missed_grasp",
+      "policy": "trbc_no_revision",
+      "episodes": 20,
+      "success_rate": 0.0,
+      "action_change_rate": 0.0,
+      "mean_belief_delta": 0.0,
+      "empty_departures": 0,
+      "mean_actions": 1.0
+    }
+  ],
+  "budget": [
+    {
+      "hard_message_budget": 2,
+      "policy": "always_broadcast",
+      "episodes": 20,
+      "success_rate": 0.0,
+      "mean_messages": 2.0,
+      "mean_rejections": 6.4,
+      "mean_team_return": -6.293900600070986
+    },
+    {
+      "hard_message_budget": 2,
+      "policy": "full_trbc",
+      "episodes": 20,
+      "success_rate": 0.0,
+      "mean_messages": 2.0,
+      "mean_rejections": 6.45,
+      "mean_team_return": -6.393900600070985
+    },
+    {
+      "hard_message_budget": 2,
+      "policy": "trbc_no_recipient",
+      "episodes": 20,
+      "success_rate": 0.0,
+      "mean_messages": 2.0,
+      "mean_rejections": 6.9,
+      "mean_team_return": -6.393900600070985
+    },
+    {
+      "hard_message_budget": 3,
+      "policy": "always_broadcast",
+      "episodes": 20,
+      "success_rate": 0.0,
+      "mean_messages": 3.0,
+      "mean_rejections": 6.1,
+      "mean_team_return": -7.293900600070986
+    },
+    {
+      "hard_message_budget": 3,
+      "policy": "full_trbc",
+      "episodes": 20,
+      "success_rate": 0.55,
+      "mean_messages": 3.0,
+      "mean_rejections": 2.7,
+      "mean_team_return": 53.99299530822577
+    },
+    {
+      "hard_message_budget": 3,
+      "policy": "trbc_no_recipient",
+      "episodes": 20,
+      "success_rate": 0.0,
+      "mean_messages": 3.0,
+      "mean_rejections": 6.45,
+      "mean_team_return": -6.823566937632319
+    },
+    {
+      "hard_message_budget": 4,
+      "policy": "always_broadcast",
+      "episodes": 20,
+      "success_rate": 0.55,
+      "mean_messages": 4.0,
+      "mean_rejections": 2.1,
+      "mean_team_return": 51.544212459579285
+    },
+    {
+      "hard_message_budget": 4,
+      "policy": "full_trbc",
+      "episodes": 20,
+      "success_rate": 0.55,
+      "mean_messages": 3.45,
+      "mean_rejections": 2.7,
+      "mean_team_return": 53.54299530822577
+    },
+    {
+      "hard_message_budget": 4,
+      "policy": "trbc_no_recipient",
+      "episodes": 20,
+      "success_rate": 0.55,
+      "mean_messages": 4.0,
+      "mean_rejections": 2.7,
+      "mean_team_return": 52.99299530822577
+    },
+    {
+      "hard_message_budget": 6,
+      "policy": "always_broadcast",
+      "episodes": 20,
+      "success_rate": 0.75,
+      "mean_messages": 4.7,
+      "mean_rejections": 0.7,
+      "mean_team_return": 72.96293443726358
+    },
+    {
+      "hard_message_budget": 6,
+      "policy": "full_trbc",
+      "episodes": 20,
+      "success_rate": 0.85,
+      "mean_messages": 4.0,
+      "mean_rejections": 0.4,
+      "mean_team_return": 85.05123890870607
+    },
+    {
+      "hard_message_budget": 6,
+      "policy": "trbc_no_recipient",
+      "episodes": 20,
+      "success_rate": 0.85,
+      "mean_messages": 4.9,
+      "mean_rejections": 0.5,
+      "mean_team_return": 84.15123890870606
+    },
+    {
+      "hard_message_budget": null,
+      "policy": "always_broadcast",
+      "episodes": 20,
+      "success_rate": 0.75,
+      "mean_messages": 5.6,
+      "mean_rejections": 0.0,
+      "mean_team_return": 70.88554386603126
+    },
+    {
+      "hard_message_budget": null,
+      "policy": "full_trbc",
+      "episodes": 20,
+      "success_rate": 0.85,
+      "mean_messages": 4.55,
+      "mean_rejections": 0.0,
+      "mean_team_return": 83.62470115224797
+    },
+    {
+      "hard_message_budget": null,
+      "policy": "trbc_no_recipient",
+      "episodes": 20,
+      "success_rate": 0.85,
+      "mean_messages": 5.55,
+      "mean_rejections": 0.0,
+      "mean_team_return": 82.62470115224797
+    }
+  ],
+  "anti_shortcut": [
+    {
+      "intervention": "candidate_order_permutation",
+      "episodes": 20,
+      "success_rate": 0.9,
+      "grounding_accuracy": 0.95,
+      "mean_actions": 3.3,
+      "errors": 0
+    },
+    {
+      "intervention": "cross_seed_message_replay",
+      "episodes": 20,
+      "success_rate": 0.05,
+      "grounding_accuracy": 0.05,
+      "mean_actions": 3.0,
+      "errors": 0
+    },
+    {
+      "intervention": "landmark_color_permutation",
+      "episodes": 20,
+      "success_rate": 0.9,
+      "grounding_accuracy": 0.95,
+      "mean_actions": 3.3,
+      "errors": 0
+    },
+    {
+      "intervention": "private_belief_erasure",
+      "episodes": 20,
+      "success_rate": 0.0,
+      "grounding_accuracy": 0.0,
+      "mean_actions": 1.0,
+      "errors": 0
+    },
+    {
+      "intervention": "reference",
+      "episodes": 20,
+      "success_rate": 0.9,
+      "grounding_accuracy": 0.95,
+      "mean_actions": 3.3,
+      "errors": 0
+    }
+  ],
+  "paired_comparisons": {
+    "full_minus_no_comm_success": {
+      "metric": "success",
+      "paired_episodes": 20,
+      "mean_difference_a_minus_b": 0.85,
+      "bootstrap_95_ci": [
+        0.7,
+        1.0
+      ],
+      "fraction_a_greater": 0.85,
+      "fraction_tied": 0.15
+    },
+    "full_minus_history_success": {
+      "metric": "success",
+      "paired_episodes": 20,
+      "mean_difference_a_minus_b": 0.1,
+      "bootstrap_95_ci": [
+        0.0,
+        0.25
+      ],
+      "fraction_a_greater": 0.1,
+      "fraction_tied": 0.9
+    },
+    "full_minus_broadcast_messages": {
+      "metric": "messages",
+      "paired_episodes": 20,
+      "mean_difference_a_minus_b": -0.9,
+      "bootstrap_95_ci": [
+        -1.7,
+        -0.3
+      ],
+      "fraction_a_greater": 0.2,
+      "fraction_tied": 0.0
+    },
+    "full_minus_no_recipient_messages": {
+      "metric": "messages",
+      "paired_episodes": 20,
+      "mean_difference_a_minus_b": -0.95,
+      "bootstrap_95_ci": [
+        -1.0,
+        -0.85
+      ],
+      "fraction_a_greater": 0.0,
+      "fraction_tied": 0.05
+    },
+    "full_minus_broadcast_return": {
+      "metric": "team_return",
+      "paired_episodes": 20,
+      "mean_difference_a_minus_b": 12.5345076366222,
+      "bootstrap_95_ci": [
+        0.4,
+        30.79118418663723
+      ],
+      "fraction_a_greater": 0.85,
+      "fraction_tied": 0.0
+    }
+  },
+  "main_failures": [
+    {
+      "policy": "no_communication",
+      "seed": 11,
+      "suite": "unique",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 12,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 13,
+      "suite": "occluded",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 14,
+      "suite": "held_out",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 15,
+      "suite": "unique",
+      "error": null,
+      "messages": 0,
+      "action_count": 4,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 16,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 17,
+      "suite": "occluded",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 18,
+      "suite": "held_out",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 19,
+      "suite": "unique",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 20,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 0,
+      "action_count": 4,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 21,
+      "suite": "occluded",
+      "error": null,
+      "messages": 0,
+      "action_count": 2,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 22,
+      "suite": "held_out",
+      "error": null,
+      "messages": 0,
+      "action_count": 2,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 23,
+      "suite": "unique",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 24,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 0,
+      "action_count": 4,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 25,
+      "suite": "occluded",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 26,
+      "suite": "held_out",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 27,
+      "suite": "unique",
+      "error": null,
+      "messages": 0,
+      "action_count": 4,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 28,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 29,
+      "suite": "occluded",
+      "error": null,
+      "messages": 0,
+      "action_count": 4,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "no_communication",
+      "seed": 30,
+      "suite": "held_out",
+      "error": null,
+      "messages": 0,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "always_broadcast",
+      "seed": 12,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 12,
+      "action_count": 5,
+      "first_grounding_correct": false,
+      "recovery_count": 3,
+      "empty_departures": 0
+    },
+    {
+      "policy": "always_broadcast",
+      "seed": 16,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 11,
+      "action_count": 4,
+      "first_grounding_correct": false,
+      "recovery_count": 3,
+      "empty_departures": 0
+    },
+    {
+      "policy": "always_broadcast",
+      "seed": 20,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 10,
+      "action_count": 5,
+      "first_grounding_correct": false,
+      "recovery_count": 2,
+      "empty_departures": 0
+    },
+    {
+      "policy": "always_broadcast",
+      "seed": 24,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 4,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "always_broadcast",
+      "seed": 28,
+      "suite": "ambiguous",
+      "error": "RuntimeError: No proposed handoff has a verified physical motion envelope",
+      "messages": 4,
+      "action_count": 2,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "history_dialogue_heuristic",
+      "seed": 12,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 12,
+      "action_count": 5,
+      "first_grounding_correct": false,
+      "recovery_count": 3,
+      "empty_departures": 0
+    },
+    {
+      "policy": "history_dialogue_heuristic",
+      "seed": 16,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 10,
+      "action_count": 4,
+      "first_grounding_correct": false,
+      "recovery_count": 3,
+      "empty_departures": 0
+    },
+    {
+      "policy": "history_dialogue_heuristic",
+      "seed": 20,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 9,
+      "action_count": 5,
+      "first_grounding_correct": false,
+      "recovery_count": 2,
+      "empty_departures": 0
+    },
+    {
+      "policy": "history_dialogue_heuristic",
+      "seed": 24,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 3,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "history_dialogue_heuristic",
+      "seed": 28,
+      "suite": "ambiguous",
+      "error": "RuntimeError: No proposed handoff has a verified physical motion envelope",
+      "messages": 3,
+      "action_count": 2,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "trbc_no_recipient",
+      "seed": 16,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 12,
+      "action_count": 4,
+      "first_grounding_correct": false,
+      "recovery_count": 3,
+      "empty_departures": 0
+    },
+    {
+      "policy": "trbc_no_recipient",
+      "seed": 20,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 12,
+      "action_count": 5,
+      "first_grounding_correct": false,
+      "recovery_count": 2,
+      "empty_departures": 0
+    },
+    {
+      "policy": "trbc_no_recipient",
+      "seed": 24,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 6,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    },
+    {
+      "policy": "full_trbc",
+      "seed": 16,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 12,
+      "action_count": 4,
+      "first_grounding_correct": false,
+      "recovery_count": 3,
+      "empty_departures": 0
+    },
+    {
+      "policy": "full_trbc",
+      "seed": 20,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 11,
+      "action_count": 5,
+      "first_grounding_correct": false,
+      "recovery_count": 2,
+      "empty_departures": 0
+    },
+    {
+      "policy": "full_trbc",
+      "seed": 24,
+      "suite": "ambiguous",
+      "error": null,
+      "messages": 5,
+      "action_count": 3,
+      "first_grounding_correct": false,
+      "recovery_count": 0,
+      "empty_departures": 0
+    }
+  ],
+  "claim_boundary": "Deterministic policies and scripted role-visible semantic detector; no external free-form LLM baseline is claimed."
+}
