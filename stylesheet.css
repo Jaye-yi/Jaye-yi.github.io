@@ -112,6 +112,7 @@ main { min-width: 0; }
 .contact-list div { display: grid; grid-template-columns: 58px 1fr; }
 .contact-list dt { font-weight: 700; }
 .contact-list dd { margin: 0; }
+.contact-list .email-preferred { color: var(--rose-dark); }
 
 .major-section { padding: 30px 0 42px; border-top: 1px solid var(--line); scroll-margin-top: 78px; }
 .section-title { margin-bottom: 25px; }
