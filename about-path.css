@@ -5,6 +5,8 @@
 .about-flow .listing-header > p { max-width:100%; }
 .home-lab-photos { margin-top:24px; }
 .home-lab-photo-label { margin:0 0 9px; color:var(--muted); font-family:var(--sans); font-size:.68rem; font-weight:650; letter-spacing:.075em; text-transform:uppercase; }
+.home-lab-next-step { margin:0 0 11px; color:var(--muted); font-family:var(--sans); font-size:.75rem; line-height:1.4; }
+.home-lab-next-step a { color:var(--rose-dark); text-decoration:underline; text-underline-offset:2px; }
 .home-lab-photo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
 .home-lab-photo-grid figure { min-width:0; margin:0; overflow:hidden; border:1px solid var(--line); border-radius:9px; background:#fff; }
 .home-lab-photo-grid img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center; }
