@@ -22,6 +22,9 @@
 .experience-timeline .timeline-icon-stanford img { transform:scale(1.35); }
 .experience-timeline .timeline-icon-northwestern { background:transparent; }
 .experience-timeline .timeline-icon-northwestern img { border-radius:50%; }
+.experience-timeline .club-badge { display:inline-flex; align-items:center; gap:5px; margin-left:8px; padding:2px 8px 2px 3px; border-radius:999px; background:#e9f0f8; color:#17365d; font-family:var(--sans); font-size:.72rem; font-weight:600; line-height:1.2; text-decoration:none; vertical-align:middle; white-space:nowrap; }
+.experience-timeline .club-badge img { width:18px; height:18px; padding:2px; border-radius:50%; background:#17365d; object-fit:contain; }
+.experience-timeline .club-badge:hover,.experience-timeline .club-badge:focus-visible { background:#d7e6f5; text-decoration:underline; }
 .experience-timeline .timeline-icon-zjnu,
 .experience-timeline .timeline-icon-tsinghua { position:relative; }
 .experience-timeline .timeline-icon-zjnu img { position:absolute; left:0; top:.65px; width:130.77px; height:32.69px; max-width:none; margin:0; }
