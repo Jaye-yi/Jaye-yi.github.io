@@ -108,19 +108,19 @@
 }
 
 /* A subtle photographic feather; technical diagrams remain unmasked. */
-.page-shell #research > .publication :is([data-method-preview="multi-agent"], [data-method-preview="wdym"]) .multi-agent-overview {
+.page-shell #research > .publication [data-method-preview="multi-agent"] .multi-agent-overview {
   position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 1120 / 760;
 }
-.page-shell #research > .publication :is([data-method-preview="multi-agent"], [data-method-preview="wdym"]) .multi-agent-diagram {
+.page-shell #research > .publication [data-method-preview="multi-agent"] .multi-agent-diagram {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.page-shell #research > .publication :is([data-method-preview="multi-agent"], [data-method-preview="wdym"]) .motion-preview {
+.page-shell #research > .publication [data-method-preview="multi-agent"] .motion-preview {
   position: absolute;
   inset: auto 0 0 auto;
   width: 35.5%;
@@ -132,14 +132,51 @@
   background: #f7f9fb;
   box-shadow: 0 1px 5px rgb(40 55 70 / .06);
 }
-.page-shell #research > .publication :is([data-method-preview="multi-agent"], [data-method-preview="wdym"]) .motion-badge {
+.page-shell #research > .publication [data-method-preview="multi-agent"] .motion-badge {
   right: 2px;
   bottom: 2px;
   padding: 2px 3px;
   font-size: 6px;
   white-space: nowrap;
 }
-.page-shell #research > .publication :is([data-method-preview="multi-agent"], [data-method-preview="wdym"]) .motion-badge::before {
+.page-shell #research > .publication [data-method-preview="multi-agent"] .motion-badge::before {
+  margin-right: 2px;
+  font-size: 6px;
+}
+
+/* WDYM uses the same inset dimensions without changing the existing project rules. */
+.page-shell #research > .publication [data-method-preview="wdym"] .multi-agent-overview {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1120 / 760;
+}
+.page-shell #research > .publication [data-method-preview="wdym"] .multi-agent-diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.page-shell #research > .publication [data-method-preview="wdym"] .motion-preview {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 35.5%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid #e0e5e9;
+  border-radius: 5px;
+  background: #f7f9fb;
+  box-shadow: 0 1px 5px rgb(40 55 70 / .06);
+}
+.page-shell #research > .publication [data-method-preview="wdym"] .motion-badge {
+  right: 2px;
+  bottom: 2px;
+  padding: 2px 3px;
+  font-size: 6px;
+  white-space: nowrap;
+}
+.page-shell #research > .publication [data-method-preview="wdym"] .motion-badge::before {
   margin-right: 2px;
   font-size: 6px;
 }
