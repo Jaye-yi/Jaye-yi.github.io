@@ -3,6 +3,13 @@
 .about-main-column,.about-main-content,.about-side-column { min-width:0; }
 .about-flow .listing-header { max-width:none; min-width:0; }
 .about-flow .listing-header > p { max-width:100%; }
+.home-lab-photos { margin-top:24px; }
+.home-lab-photo-label { margin:0 0 9px; color:var(--muted); font-family:var(--sans); font-size:.68rem; font-weight:650; letter-spacing:.075em; text-transform:uppercase; }
+.home-lab-photo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.home-lab-photo-grid figure { min-width:0; margin:0; overflow:hidden; border:1px solid var(--line); border-radius:9px; background:#fff; }
+.home-lab-photo-grid img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center; }
+.home-lab-photo-grid figure:first-child img { object-position:center 62%; }
+.home-lab-photo-grid figcaption { padding:7px 8px 8px; color:var(--ink); font-family:var(--sans); font-size:.69rem; line-height:1.3; }
 .experience-timeline .timeline-icon { border-radius:0; box-shadow:none; overflow:hidden; }
 .experience-timeline .timeline-icon img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
 .experience-timeline .timeline-icon-releese img { transform:scale(1.3); }
